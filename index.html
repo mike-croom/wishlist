@@ -105,6 +105,13 @@
   .tile .nm { font-size: 13px; color: var(--muted); }
   a.tile .nm::after { content: " ↗"; color: var(--green); }
 
+  .tile.have { background: #f3f1ec; border-style: dashed; }
+  .tile.have .yr { color: #a7aaa6; }
+  .tile.have .nm { color: #a7aaa6; }
+  .tile.have .nm::after { content: " · Have it ✓"; color: #a7aaa6; }
+  .tile.need { border-color: #c9d8cf; }
+  .count { font-weight: 500; color: var(--muted); text-transform: none; letter-spacing: 0; margin-left: 6px; }
+
   footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
 
   @media (max-width: 520px) {
@@ -133,6 +140,7 @@
 //  To remove an item: delete its line.
 //  To add a link:     paste the URL between the quotes after link:
 //  Optional fields:   details (size/color/etc.)  ·  note (small grey text)
+//  Ornaments:         add  have: true,  to show one as already owned (greyed out)
 //  Items with an empty link just show without one.
 // ============================================================
 
@@ -188,35 +196,35 @@ const WISHLIST = {
     {
       title: "Hallmark Father Christmas Ornaments",
       intro:
-        "Regular editions. A damaged box is totally fine if it's coming second-hand (eBay, etc.).",
+        "Regular editions. A damaged box is totally fine if it's coming second-hand (eBay, etc.). Greyed-out ones I already have.",
       groups: [
         {
           title: "Father Christmas series",
           items: [
-            { name: "Father Christmas #1", details: "2004", link: "" },
-            { name: "Father Christmas #2", details: "2005", link: "" },
-            { name: "Father Christmas #3", details: "2006", link: "" },
-            { name: "Father Christmas #4", details: "2007", link: "" },
-            { name: "Father Christmas #5", details: "2008", link: "" },
-            { name: "Father Christmas #6", details: "2009", link: "" },
-            { name: "Father Christmas #7", details: "2010", link: "" },
-            { name: "Father Christmas #8", details: "2011", link: "" },
-            { name: "Father Christmas #9", details: "2012", link: "" },
-            { name: "Father Christmas Limited Edition", details: "2012", link: "" },
-            { name: "Father Christmas #10", details: "2013", link: "" },
-            { name: "Father Christmas #11", details: "2014", link: "" },
-            { name: "Father Christmas #12", details: "2015", link: "" },
-            { name: "Father Christmas #13", details: "2016", link: "" },
-            { name: "Father Christmas #14", details: "2017", link: "" },
-            { name: "Father Christmas #15", details: "2018", link: "" },
+            { name: "Father Christmas #1", details: "2004", have: true, link: "" },
+            { name: "Father Christmas #2", details: "2005", have: true, link: "" },
+            { name: "Father Christmas #3", details: "2006", have: true, link: "" },
+            { name: "Father Christmas #4", details: "2007", have: true, link: "" },
+            { name: "Father Christmas #5", details: "2008", have: true, link: "" },
+            { name: "Father Christmas #6", details: "2009", have: true, link: "" },
+            { name: "Father Christmas #7", details: "2010", have: true, link: "" },
+            { name: "Father Christmas #8", details: "2011", have: true, link: "" },
+            { name: "Father Christmas #9", details: "2012", have: true, link: "" },
+            { name: "Father Christmas Limited Edition", details: "2012", have: true, link: "" },
+            { name: "Father Christmas #10", details: "2013", have: true, link: "" },
+            { name: "Father Christmas #11", details: "2014", have: true, link: "" },
+            { name: "Father Christmas #12", details: "2015", have: true, link: "" },
+            { name: "Father Christmas #13", details: "2016", have: true, link: "" },
+            { name: "Father Christmas #14", details: "2017", have: true, link: "" },
+            { name: "Father Christmas #15", details: "2018", have: true, link: "" },
             { name: "Father Christmas #16", details: "2019", link: "" },
             { name: "Father Christmas #17", details: "2020", link: "" },
             { name: "Father Christmas #18", details: "2021", link: "" },
             { name: "Father Christmas #19", details: "2022", link: "" },
             { name: "Father Christmas #20", details: "2023", link: "" },
-            { name: "Father Christmas #21", details: "2024", link: "" },
-            { name: "Father Christmas #22", details: "2025", link: "" },
-            { name: "Father Christmas #23", details: "2026", link: "" },
+            { name: "Father Christmas #21", details: "2024", have: true, link: "" },
+            { name: "Father Christmas #22", details: "2025", have: true, link: "" },
+            { name: "Father Christmas #23", details: "2026", have: true, link: "" },
           ],
         },
         {
@@ -232,7 +240,7 @@ const WISHLIST = {
             { name: "Father Christmas' Reindeer", details: "2022", link: "" },
             { name: "Father Christmas' Reindeer", details: "2023", link: "" },
             { name: "Father Christmas' Reindeer", details: "2024", link: "" },
-            { name: "Father Christmas' Reindeer", details: "2025", link: "" },
+            { name: "Father Christmas' Reindeer", details: "2025", have: true, link: "" },
             { name: "Father Christmas' Reindeer", details: "2026", link: "" },
           ],
         },
@@ -265,9 +273,10 @@ const WISHLIST = {
     const link = safeLink(it.link);
     const label = it.name.replace(/^Father Christmas'? ?(Reindeer)?/, (m, r) => r ? "Reindeer" : "").trim() || it.name;
     const inner = `<div class="yr">${esc(it.details)}</div><div class="nm">${esc(label)}</div>`;
+    if (it.have) return `<div class="tile have">${inner}</div>`;
     return link
-      ? `<a class="tile" href="${esc(link)}" target="_blank" rel="noopener">${inner}</a>`
-      : `<div class="tile">${inner}</div>`;
+      ? `<a class="tile need" href="${esc(link)}" target="_blank" rel="noopener">${inner}</a>`
+      : `<div class="tile need">${inner}</div>`;
   }
 
   const W = WISHLIST;
@@ -283,7 +292,7 @@ const WISHLIST = {
       ${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ""}
       ${s.items ? `<ul>${s.items.map(itemRow).join("")}</ul>` : ""}
       ${(s.groups || []).map(g => `
-        <h3>${esc(g.title)}</h3>
+        <h3>${esc(g.title)}<span class="count">· need ${g.items.filter(i => !i.have).length} of ${g.items.length}</span></h3>
         <div class="grid">${g.items.map(tile).join("")}</div>`).join("")}
     </section>`).join("");
 </script>
