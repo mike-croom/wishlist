@@ -105,10 +105,15 @@
   .tile .nm { font-size: 13px; color: var(--muted); }
   a.tile .nm::after { content: " ↗"; color: var(--green); }
 
-  .tile.have { background: #f3f1ec; border-style: dashed; }
-  .tile.have .yr { color: #a7aaa6; }
-  .tile.have .nm { color: #a7aaa6; }
-  .tile.have .nm::after { content: " · Have it ✓"; color: #a7aaa6; }
+  .tile { position: relative; }
+  .tile.have { background: #f4f7f5; }
+  .tile.have::before {
+    content: "✓"; position: absolute; top: 9px; right: 10px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--green); color: #fff;
+    font-size: 13px; font-weight: 700; line-height: 22px; text-align: center;
+  }
+  .tile.have .nm::after { content: " · Have it"; color: var(--green); font-weight: 500; }
   .tile.need { border-color: #c9d8cf; }
   .count { font-weight: 500; color: var(--muted); text-transform: none; letter-spacing: 0; margin-left: 6px; }
 
@@ -140,7 +145,7 @@
 //  To remove an item: delete its line.
 //  To add a link:     paste the URL between the quotes after link:
 //  Optional fields:   details (size/color/etc.)  ·  note (small grey text)
-//  Ornaments:         add  have: true,  to show one as already owned (greyed out)
+//  Ornaments:         add  have: true,  to show one as already owned (✓)
 //  Items with an empty link just show without one.
 // ============================================================
 
@@ -196,7 +201,7 @@ const WISHLIST = {
     {
       title: "Hallmark Father Christmas Ornaments",
       intro:
-        "Regular editions. A damaged box is totally fine if it's coming second-hand (eBay, etc.). Greyed-out ones I already have.",
+        "Regular editions. A damaged box is totally fine if it's coming second-hand (eBay, etc.). The ones with a ✓ I already have.",
       groups: [
         {
           title: "Father Christmas series",
