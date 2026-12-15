@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<!-- To edit the wish list, scroll down to "const WISHLIST" (search for it). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mike's Wish List</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --card: #ffffff;
+    --ink: #1f2a24;
+    --muted: #6b726d;
+    --line: #e6dfd3;
+    --green: #1f4d3a;
+    --red: #a8322d;
+    --pill: #eef3ef;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 Inter, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  header .eyebrow {
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--red); font-weight: 600;
+  }
+  h1 {
+    font-family: Fraunces, Georgia, serif; font-weight: 700;
+    font-size: clamp(36px, 7vw, 54px); line-height: 1.05;
+    margin: 8px 0 10px; color: var(--green);
+  }
+  header p { color: var(--muted); margin: 0; font-size: 14px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+    padding: 12px 0; margin-bottom: 20px;
+    background: linear-gradient(var(--bg) 80%, transparent);
+  }
+  nav a {
+    font-size: 13px; font-weight: 500; text-decoration: none;
+    color: var(--green); background: var(--card);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+  }
+  nav a:hover { border-color: var(--green); }
+
+  section {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 24px 24px 8px; margin-bottom: 20px;
+    scroll-margin-top: 70px;
+  }
+  h2 {
+    font-family: Fraunces, Georgia, serif; font-weight: 500;
+    font-size: 26px; margin: 0 0 4px; color: var(--green);
+  }
+  .intro { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+  h3 {
+    font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--red); margin: 22px 0 6px; font-weight: 600;
+  }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li.item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0; border-top: 1px solid var(--line);
+  }
+  li.item:first-child { border-top: none; }
+  .text { flex: 1; min-width: 0; }
+  .name { font-weight: 500; }
+  .pill {
+    display: inline-block; margin-left: 8px; vertical-align: 1px;
+    font-size: 12px; font-weight: 500; color: var(--green);
+    background: var(--pill); border-radius: 6px; padding: 2px 8px;
+  }
+  .note { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .go {
+    flex: none; font-size: 13px; font-weight: 600; text-decoration: none;
+    color: #fff; background: var(--green); border-radius: 8px; padding: 7px 12px;
+  }
+  .go:hover { background: #163a2b; }
+
+  /* compact grid for the ornament series */
+  .grid {
+    display: grid; gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    margin-bottom: 16px;
+  }
+  .tile {
+    display: block; text-decoration: none; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  }
+  a.tile:hover { border-color: var(--green); }
+  .tile .yr { font-family: Fraunces, Georgia, serif; font-size: 20px; color: var(--green); line-height: 1.1; }
+  .tile .nm { font-size: 13px; color: var(--muted); }
+  a.tile .nm::after { content: " ↗"; color: var(--green); }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
+
+  @media (max-width: 520px) {
+    section { padding: 20px 16px 4px; }
+    .pill { margin: 4px 0 0; display: table; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Shared with family</div>
+    <h1 id="title"></h1>
+    <p id="updated"></p>
+  </header>
+  <nav id="nav"></nav>
+  <main id="list"></main>
+  <footer>Thanks for looking! ❤️</footer>
+</div>
+
+<script>
+// ============================================================
+//  Mike's Wish List — the only file you need to edit.
+//
+//  To add an item:    copy a line like  { name: "…", link: "" },
+//  To remove an item: delete its line.
+//  To add a link:     paste the URL between the quotes after link:
+//  Optional fields:   details (size/color/etc.)  ·  note (small grey text)
+//  Items with an empty link just show without one.
+// ============================================================
+
+const WISHLIST = {
+  title: "Mike's Wish List",
+  updated: "December 2026",
+
+  sections: [
+    {
+      title: "Clothes",
+      items: [
+        { name: "Stitch Fix gift card", link: "" },
+        { name: "Pants", details: "32×30, slim fit", link: "" },
+        { name: "Shorts", details: "32 (or Medium)", link: "" },
+        { name: "Shirts", details: "Medium", link: "" },
+        { name: "RSVLTS shirts", details: "Medium", note: "See my RSVLTS wishlist", link: "" },
+        { name: "Shoes", details: "10.5 (10 if no half sizes)", link: "" },
+      ],
+    },
+
+    {
+      title: "Around the House & Everyday",
+      items: [
+        { name: "Souper Cubes ceramic baking dish — Kale", details: "Qty 2", link: "" },
+        { name: "Souper Cubes ceramic baking dish — Blueberry", details: "Qty 2", link: "" },
+        { name: "Laptop sling", link: "" },
+        {
+          name: "Star Trek Magic: The Gathering booster packs",
+          details: "Any amount",
+          note: "Anything from 1 pack to 5 booster boxes!",
+          link: "",
+        },
+      ],
+    },
+
+    {
+      title: "LEGO",
+      items: [
+        { name: "LEGO gift card", link: "" },
+        {
+          name: "LEGO storage drawers",
+          details: "As many as possible",
+          note: "This exact brand and size, please — they need to match the ones I already have.",
+          link: "",
+        },
+        { name: "LEGO Haunted Mansion", link: "" },
+        { name: "LEGO backpack", link: "" },
+        { name: "LEGO E.T.", link: "" },
+        { name: "LEGO Snoopy", link: "" },
+      ],
+    },
+
+    {
+      title: "Hallmark Father Christmas Ornaments",
+      intro:
+        "Regular editions. A damaged box is totally fine if it's coming second-hand (eBay, etc.).",
+      groups: [
+        {
+          title: "Father Christmas series",
+          items: [
+            { name: "Father Christmas #1", details: "2004", link: "" },
+            { name: "Father Christmas #2", details: "2005", link: "" },
+            { name: "Father Christmas #3", details: "2006", link: "" },
+            { name: "Father Christmas #4", details: "2007", link: "" },
+            { name: "Father Christmas #5", details: "2008", link: "" },
+            { name: "Father Christmas #6", details: "2009", link: "" },
+            { name: "Father Christmas #7", details: "2010", link: "" },
+            { name: "Father Christmas #8", details: "2011", link: "" },
+            { name: "Father Christmas #9", details: "2012", link: "" },
+            { name: "Father Christmas Limited Edition", details: "2012", link: "" },
+            { name: "Father Christmas #10", details: "2013", link: "" },
+            { name: "Father Christmas #11", details: "2014", link: "" },
+            { name: "Father Christmas #12", details: "2015", link: "" },
+            { name: "Father Christmas #13", details: "2016", link: "" },
+            { name: "Father Christmas #14", details: "2017", link: "" },
+            { name: "Father Christmas #15", details: "2018", link: "" },
+            { name: "Father Christmas #16", details: "2019", link: "" },
+            { name: "Father Christmas #17", details: "2020", link: "" },
+            { name: "Father Christmas #18", details: "2021", link: "" },
+            { name: "Father Christmas #19", details: "2022", link: "" },
+            { name: "Father Christmas #20", details: "2023", link: "" },
+            { name: "Father Christmas #21", details: "2024", link: "" },
+            { name: "Father Christmas #22", details: "2025", link: "" },
+            { name: "Father Christmas #23", details: "2026", link: "" },
+          ],
+        },
+        {
+          title: "Father Christmas' Reindeer",
+          items: [
+            { name: "Father Christmas' Reindeer", details: "2013", link: "" },
+            { name: "Father Christmas' Reindeer", details: "2016", link: "" },
+            { name: "Father Christmas' Reindeer", details: "2017", link: "" },
+            { name: "Father Christmas' Reindeer", details: "2018", link: "" },
+            { name: "Father Christmas' Reindeer", details: "2019", link: "" },
+            { name: "Father Christmas' Reindeer", details: "2020", link: "" },
+            { name: "Father Christmas' Reindeer", details: "2021", link: "" },
+            { name: "Father Christmas' Reindeer", details: "2022", link: "" },
+            { name: "Father Christmas' Reindeer", details: "2023", link: "" },
+            { name: "Father Christmas' Reindeer", details: "2024", link: "" },
+            { name: "Father Christmas' Reindeer", details: "2025", link: "" },
+            { name: "Father Christmas' Reindeer", details: "2026", link: "" },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+// ============================================================
+//  Page code below — no need to edit.
+// ============================================================
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const safeLink = u => /^https?:\/\//i.test(u || "") ? u : "";
+
+  function itemRow(it) {
+    const link = safeLink(it.link);
+    return `<li class="item">
+      <div class="text">
+        <span class="name">${esc(it.name)}</span>${it.details ? `<span class="pill">${esc(it.details)}</span>` : ""}
+        ${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}
+      </div>
+      ${link ? `<a class="go" href="${esc(link)}" target="_blank" rel="noopener">View</a>` : ""}
+    </li>`;
+  }
+
+  function tile(it) {
+    const link = safeLink(it.link);
+    const label = it.name.replace(/^Father Christmas'? ?(Reindeer)?/, (m, r) => r ? "Reindeer" : "").trim() || it.name;
+    const inner = `<div class="yr">${esc(it.details)}</div><div class="nm">${esc(label)}</div>`;
+    return link
+      ? `<a class="tile" href="${esc(link)}" target="_blank" rel="noopener">${inner}</a>`
+      : `<div class="tile">${inner}</div>`;
+  }
+
+  const W = WISHLIST;
+  document.getElementById("title").textContent = W.title;
+  document.getElementById("updated").textContent = W.updated ? `Updated ${W.updated}` : "";
+
+  document.getElementById("nav").innerHTML = W.sections
+    .map(s => `<a href="#${slug(s.title)}">${esc(s.title.replace("Hallmark ", ""))}</a>`).join("");
+
+  document.getElementById("list").innerHTML = W.sections.map(s => `
+    <section id="${slug(s.title)}">
+      <h2>${esc(s.title)}</h2>
+      ${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ""}
+      ${s.items ? `<ul>${s.items.map(itemRow).join("")}</ul>` : ""}
+      ${(s.groups || []).map(g => `
+        <h3>${esc(g.title)}</h3>
+        <div class="grid">${g.items.map(tile).join("")}</div>`).join("")}
+    </section>`).join("");
+</script>
+</body>
+</html>
