@@ -131,6 +131,35 @@
   .tile.need { border-color: #c9d8cf; }
   .count { font-weight: 500; color: var(--muted); text-transform: none; letter-spacing: 0; margin-left: 6px; }
 
+  /* picture cards for wanted LEGO sets */
+  .sets {
+    display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    margin: 8px 0 16px;
+  }
+  .set {
+    position: relative; display: block; text-decoration: none; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  }
+  a.set:hover { border-color: var(--green); }
+  .set .pic {
+    aspect-ratio: 4 / 3; background: #fff; display: flex;
+    align-items: center; justify-content: center; padding: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .set .pic img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .set .pic.none::after { content: "🧱"; font-size: 36px; opacity: .5; }
+  .set .rank {
+    position: absolute; top: 8px; left: 8px;
+    min-width: 24px; height: 24px; border-radius: 12px; padding: 0 7px;
+    background: var(--red); color: #fff; font-size: 13px; font-weight: 600;
+    line-height: 24px; text-align: center;
+  }
+  .set .info { padding: 10px 12px 12px; }
+  .set .nm { font-weight: 500; font-size: 14px; line-height: 1.35; }
+  .set .num { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  a.set .num::after { content: " ↗"; color: var(--green); }
+
   footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
 
   @media (max-width: 520px) {
@@ -160,6 +189,8 @@
 //  To add a link:     paste the URL between the quotes after link:
 //  Optional fields:   details (size/color/etc.)  ·  note (small grey text)
 //  Ornaments:         add  have: true,  to show one as already owned (✓)
+//  LEGO sets list:    { number: "10229", name: "…" } — shown in list order,
+//                     with the picture and link filled in from the set number
 //  Items with an empty link just show without one.
 // ============================================================
 
@@ -211,6 +242,25 @@ const WISHLIST = {
         { name: "LEGO backpack", details: "Herschel Little America · Black Abstract Bricks", link: "https://www.lego.com/en-us/product/herschel-little-america-backpack-blackabstract-bricks-black-5010436" },
         { name: "LEGO E.T.", link: "https://www.lego.com/en-us/product/et-the-extra-terrestrial-21370" },
         { name: "LEGO Snoopy", details: "Peanuts: Snoopy's Doghouse", link: "https://www.lego.com/en-us/product/peanuts-snoopys-doghouse-21368" },
+      ],
+    },
+
+    {
+      title: "LEGO Sets I'm Searching For",
+      nav: "LEGO Sets",
+      intro:
+        "LEGO doesn't sell these anymore, so they only turn up second-hand (eBay, Facebook Marketplace, Bricks & Minifigs, garage sales). Numbered in the order I want them most. Tap one to see what it looks like and what's in it.",
+      sets: [
+        { number: "10229", name: "Winter Village Cottage" },
+        { number: "40909", name: "Restaurants of the World: Italy" },
+        { number: "854050", name: "Snowman & Reindeer Duo ornament" },
+        { number: "40083", name: "Tree Truck" },
+        { number: "40082", name: "Christmas Tree Stand" },
+        { number: "40338", name: "Christmas Tree (rotating)" },
+        { number: "40263", name: "Christmas Town Square" },
+        { number: "3300014", name: "Holiday Set (bench & horse-drawn carriage)" },
+        { number: "40223", name: "Snow Globe" },
+        { number: "40293", name: "Christmas Carousel" },
       ],
     },
 
@@ -300,18 +350,31 @@ const WISHLIST = {
       : `<div class="tile need">${inner}</div>`;
   }
 
+  function setCard(it, i) {
+    const n = encodeURIComponent(it.number);
+    const link = `https://rebrickable.com/sets/${n}-1/`;
+    const pics = [`https://cdn.rebrickable.com/media/sets/${n}-1.jpg`, `https://images.brickset.com/sets/images/${n}-1.jpg`];
+    return `<a class="set" href="${esc(link)}" target="_blank" rel="noopener">
+      <span class="rank">${i + 1}</span>
+      <div class="pic"><img src="${esc(pics[0])}" data-alt="${esc(pics[1])}" alt="${esc(it.name)}" loading="lazy"
+        onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt='';}else{this.parentNode.classList.add('none');this.remove();}"></div>
+      <div class="info"><div class="nm">${esc(it.name)}</div><div class="num">Set ${esc(it.number)}</div></div>
+    </a>`;
+  }
+
   const W = WISHLIST;
   document.getElementById("title").textContent = W.title;
   document.getElementById("updated").textContent = W.updated ? `Updated ${W.updated}` : "";
 
   document.getElementById("nav").innerHTML = W.sections
-    .map(s => `<a href="#${slug(s.title)}">${esc(s.title.replace("Hallmark ", ""))}</a>`).join("");
+    .map(s => `<a href="#${slug(s.title)}">${esc(s.nav || s.title.replace("Hallmark ", ""))}</a>`).join("");
 
   document.getElementById("list").innerHTML = W.sections.map(s => `
     <section id="${slug(s.title)}">
       <h2>${esc(s.title)}</h2>
       ${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ""}
       ${s.items ? `<ul>${s.items.map(itemRow).join("")}</ul>` : ""}
+      ${s.sets ? `<div class="sets">${s.sets.map(setCard).join("")}</div>` : ""}
       ${(s.groups || []).map(g => `
         <h3>${esc(g.title)}<span class="count">· need ${g.items.filter(i => !i.have).length} of ${g.items.length}</span></h3>
         <div class="grid">${g.items.map(tile).join("")}</div>`).join("")}
